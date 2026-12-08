@@ -95,7 +95,7 @@ jobs:
             UPSTREAM.md section for this upstream (its local edits and notes).
             Use `git -C <upstream> diff <pinned> <head> -- <path>` to see what
             upstream changed, then apply those changes to our copy under
-            skills/<name>/, re-applying every local edit UPSTREAM.md lists for
+            plugins/my/skills/<name>/, re-applying every local edit UPSTREAM.md lists for
             this upstream. Never drop the `## Self-Improvement` footer from a
             SKILL.md. Only touch skills vendored from this upstream.
 
@@ -107,7 +107,7 @@ jobs:
             Then: set this entry's `sha` in upstreams.json to the upstream head,
             update the refreshed date and any notes the refresh made stale in
             UPSTREAM.md, bump the shared version in both
-            .claude-plugin/plugin.json and .codex-plugin/plugin.json, and run
+            plugins/my/.claude-plugin/plugin.json and plugins/my/.codex-plugin/plugin.json, and run
             `claude plugin validate .` (if the command is unavailable, say so in
             the PR body instead of failing).
 

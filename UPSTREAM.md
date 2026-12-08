@@ -22,7 +22,7 @@ workflow needs no change. The steps also work by hand.
 
 1. Clone the upstream to a scratch dir; note its HEAD.
 2. `git -C <scratch> diff <pinned sha> HEAD -- <paths>` to see what changed, then
-   apply it to our copy. Every vendored skill lives flat under `skills/<name>/`
+   apply it to our copy. Every vendored skill lives flat under `plugins/my/skills/<name>/`
    here regardless of where upstream files it.
 3. Re-apply the local edits listed in that upstream's section below. Watch for
    the `## Self-Improvement` footer on every `SKILL.md`: a straight upstream copy
@@ -38,7 +38,7 @@ bump. Merge one, then rebase the next.
 
 ## Forked, no upstream: writing-great-skills
 
-`skills/writing-great-skills` was vendored from
+`plugins/my/skills/writing-great-skills` was vendored from
 [github.com/mattpocock/skills](https://github.com/mattpocock/skills) (first
 fetched 2026-07-09). Upstream later deleted the skill, so our copy is the
 authority and a fork, not a mirror; there is nothing to refresh. The other
@@ -56,7 +56,7 @@ plugin), so its `upstreams.json` entry is gone.
 
 ## Upstream: JuliusBrussee/caveman
 
-`skills/caveman` is vendored from
+`plugins/my/skills/caveman` is vendored from
 [github.com/JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
 (`skills/caveman/SKILL.md` only), entry `caveman`. Refreshed 2026-09-25 to
 `2fd153c`. Tracking started earlier the same day at `f06348c` (2026-06-01), the
@@ -70,11 +70,11 @@ and a wider Boundaries list (memory files and issue text stay normal prose).
 Upstream also stripped most em dashes, so a few sentences now run together.
 We kept that wording verbatim.
 
-**License.** `skills/caveman/LICENSE` is upstream's MIT `LICENSE` as of the
+**License.** `plugins/my/skills/caveman/LICENSE` is upstream's MIT `LICENSE` as of the
 pinned SHA. Upstream moved to Apache-2.0 at its 3.0.0, so a refresh past that
 point must replace it with upstream's `LICENSE` and `NOTICE` from the new pin.
 
-We did NOT vendor upstream's other caveman skills. `commands/caveman.md` is
+We did NOT vendor upstream's other caveman skills. `plugins/my/commands/caveman.md` is
 our own and is not tracked.
 
 **Local edits.**

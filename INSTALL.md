@@ -53,7 +53,7 @@ codex plugin list                                     # 1 installed, enabled
 ```
 
 Codex normalizes some commands into generated skills under
-`.codex-plugin/migrated-command-skills/`. That is expected, not a packaging fault.
+`plugins/my/.codex-plugin/migrated-command-skills/`. That is expected, not a packaging fault.
 
 ## 3. Fully restart both apps
 

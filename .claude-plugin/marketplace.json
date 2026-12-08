@@ -14,7 +14,7 @@
         "name": "Michael Dulle"
       },
       "category": "productivity",
-      "source": "./"
+      "source": "./plugins/my"
     },
     {
       "name": "agent-mods",

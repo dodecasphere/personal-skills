@@ -4,7 +4,7 @@ SKILL.template.md (not SKILL.md) and lives in _TEMPLATE/ so Claude Code does
 not load it as a live skill.
 
 To create a new skill:
-  1. Copy this file to skills/<skill-name>/SKILL.md
+  1. Copy this file to plugins/my/skills/<skill-name>/SKILL.md
   2. Set the frontmatter name to <skill-name> (kebab-case, matches the folder)
   3. Fill in every section; delete any that genuinely do not apply
   4. Put long reference material in sibling files (references/*.md) and link to

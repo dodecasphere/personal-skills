@@ -18,7 +18,7 @@ manifest files and creating dead cross-plugin links.
 
 - **Writing.** Skills: writer, prompt-improver, writing-great-skills. The writer
   skill's voice layer reads a private `~/.claude/writer/voice.md` that never enters
-  this repo, and falls back to an anonymized copy, `skills/writer/references/voice.default.md`.
+  this repo, and falls back to an anonymized copy, `plugins/my/skills/writer/references/voice.default.md`.
 - **Workflow.** Skills: baton, caveman, self-update-skills. Command: `/caveman`.
 
 The product discovery, engineering, and lifecycle skills and commands moved to
@@ -62,14 +62,14 @@ Codex equivalents), then install `my` as above. This is not a silent upgrade.
    `~/.codex/.tmp/plugins/`) that get overwritten on every update. Any edit you
    make there is silently destroyed on the next refresh.
 
-2. **Adding a skill.** Drop the folder into `skills/<skill-name>/`, confirm
+2. **Adding a skill.** Drop the folder into `plugins/my/skills/<skill-name>/`, confirm
    `SKILL.md` frontmatter has a `name:` that exactly matches the folder name
    plus a `description:`, add a `## Self-Improvement` pointer to
    `self-update-skills` (see `_TEMPLATE/SKILL.template.md`), then bump the
    shared version in both manifests (see "Versioning"). Run
    `claude plugin validate .` before pushing.
 
-3. **Adding a command.** Drop the `.md` file into `commands/`.
+3. **Adding a command.** Drop the `.md` file into `plugins/my/commands/`.
 
 4. **A full restart is required after any plugin update**, not just after the
    first install.
@@ -92,8 +92,8 @@ Claude Code mods (hooks modules, Claude Code only, so Codex ignores them) live i
 One version number. It appears in two files:
 
 ```
-.claude-plugin/plugin.json
-.codex-plugin/plugin.json
+plugins/my/.claude-plugin/plugin.json
+plugins/my/.codex-plugin/plugin.json
 ```
 
 **Bump on every skill or command change, not just on additions.** Editing a

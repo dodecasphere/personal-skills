@@ -1,6 +1,6 @@
 {
   "name": "my",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Michael Dulle's personal skill store: writing and workflow disciplines for Claude Code and Codex.",
   "author": {
     "name": "Michael Dulle",
@@ -8,5 +8,5 @@
   },
   "homepage": "https://github.com/dodecasphere/personal-skills",
   "repository": "https://github.com/dodecasphere/personal-skills",
-  "license": "UNLICENSED"
+  "license": "MIT"
 }
