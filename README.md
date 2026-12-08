@@ -18,7 +18,7 @@ manifest files and creating dead cross-plugin links.
 
 - **Writing.** Skills: writer, prompt-improver, writing-great-skills. The writer
   skill's voice layer reads a private `~/.claude/writer/voice.md` that never enters
-  this repo. Start yours from `skills/writer/references/voice.example.md`.
+  this repo, and falls back to an anonymized copy, `skills/writer/references/voice.default.md`.
 - **Workflow.** Skills: baton, caveman, self-update-skills. Command: `/caveman`.
 
 The product discovery, engineering, and lifecycle skills and commands moved to

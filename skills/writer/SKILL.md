@@ -77,9 +77,8 @@ name. Load it for every variant when several options are drafted, and for a two-
 just as much as for a full letter.
 
 It lives outside this repo on purpose: it holds the user's real writing and grows with every
-correction. If it doesn't exist, skip the voice layer and say once that the user can create it from
-[references/voice.example.md](references/voice.example.md). Never load the example as if it were a
-voice.
+correction. If it doesn't exist, load [references/voice.default.md](references/voice.default.md)
+instead: the same voice, anonymized, without the newest learned preferences.
 
 Do NOT load it for prose that isn't in the user's own voice: READMEs, PRDs, specs, architecture and
 design docs, commit messages, PR descriptions, code comments, or any reply while caveman mode is
@@ -178,10 +177,12 @@ When context is tight:
 3. Subagent edits and returns revision
 
 For deep edits, also include [references/deep-craft.md](references/deep-craft.md). For anything going
-out under the user's name, also include `~/.claude/writer/voice.md` if it exists.
+out under the user's name, also include `~/.claude/writer/voice.md`, or
+[references/voice.default.md](references/voice.default.md) when that doesn't exist.
 
 ## Self-Improvement
 
 Before ending the turn, run the [self-update-skills](../self-update-skills/SKILL.md) loop.
 Voice-related learnings land in the "Learned preferences" section of `~/.claude/writer/voice.md`
-(never in this repo); everything else lands in the relevant section of this file.
+(never in this repo; if the file doesn't exist, create it as a copy of
+[references/voice.default.md](references/voice.default.md) first); everything else lands in the relevant section of this file.
