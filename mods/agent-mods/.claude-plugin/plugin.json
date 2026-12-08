@@ -1,0 +1,10 @@
+{
+  "name": "agent-mods",
+  "version": "0.1.0",
+  "description": "Shows the model each running agent uses on its row in the agent list",
+  "author": {
+    "name": "Michael Dulle",
+    "url": "https://github.com/dodecasphere"
+  },
+  "license": "UNLICENSED"
+}

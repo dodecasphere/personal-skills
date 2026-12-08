@@ -1,0 +1,120 @@
+name: Upstream skills refresh
+
+# Weekly: for each upstream in upstreams.json whose vendored paths changed
+# since the pinned SHA, Claude runs the refresh recipe in UPSTREAM.md and opens
+# one PR per upstream. No drift, no API spend.
+
+on:
+  schedule:
+    - cron: '0 4 * * 1' # Mondays 04:00 New York time
+      timezone: America/New_York
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      upstreams: ${{ steps.list.outputs.upstreams }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: list
+        run: echo "upstreams=$(jq -c '[.[].name]' upstreams.json)" >> "$GITHUB_OUTPUT"
+
+  refresh:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        upstream: ${{ fromJson(needs.list.outputs.upstreams) }}
+    concurrency: upstream-refresh-${{ matrix.upstream }}
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    env:
+      NAME: ${{ matrix.upstream }}
+      BRANCH: upstream-refresh-${{ matrix.upstream }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - id: drift
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          entry=$(jq -c --arg n "$NAME" '.[] | select(.name == $n)' upstreams.json)
+          url=$(jq -r .url <<<"$entry")
+          pinned=$(jq -r .sha <<<"$entry")
+          mapfile -t paths < <(jq -r '.paths[]' <<<"$entry")
+
+          git clone --quiet "$url" "$RUNNER_TEMP/upstream"
+          head=$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)
+          changed=$(git -C "$RUNNER_TEMP/upstream" diff --name-only "$pinned" "$head" -- "${paths[@]}")
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq length)
+
+          drift=false
+          if [ -n "$changed" ] && [ "$open" = "0" ]; then drift=true; fi
+          echo "name=$NAME pinned=$pinned head=$head open_prs=$open drift=$drift"
+          echo "$changed"
+
+          {
+            echo "drift=$drift"
+            echo "url=$url"
+            echo "pinned=$pinned"
+            echo "head=$head"
+            echo "changed<<EOF"
+            echo "$changed"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - if: steps.drift.outputs.drift == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr:*),Bash(diff:*),Bash(ls:*),Bash(jq:*),Bash(claude plugin validate:*)"
+          prompt: |
+            REPO: ${{ github.repository }}
+
+            Upstream ${{ steps.drift.outputs.url }} (entry "${{ matrix.upstream }}"
+            in upstreams.json) moved. Refresh the skills we vendor from it.
+
+            - Upstream checkout: ${{ runner.temp }}/upstream (at ${{ steps.drift.outputs.head }})
+            - Our pinned SHA: ${{ steps.drift.outputs.pinned }}
+            - Upstream files changed since the pin:
+            ${{ steps.drift.outputs.changed }}
+
+            Follow "Refreshing from upstream" in UPSTREAM.md exactly, plus the
+            UPSTREAM.md section for this upstream (its local edits and notes).
+            Use `git -C <upstream> diff <pinned> <head> -- <path>` to see what
+            upstream changed, then apply those changes to our copy under
+            skills/<name>/, re-applying every local edit UPSTREAM.md lists for
+            this upstream. Never drop the `## Self-Improvement` footer from a
+            SKILL.md. Only touch skills vendored from this upstream.
+
+            Do not guess on taste calls. If an upstream change conflicts with a
+            local edit, rewrites a skill's approach, or adds a behavior change,
+            apply your best reading and call it out explicitly in the PR body
+            under "Needs review".
+
+            Then: set this entry's `sha` in upstreams.json to the upstream head,
+            update the refreshed date and any notes the refresh made stale in
+            UPSTREAM.md, bump the shared version in both
+            .claude-plugin/plugin.json and .codex-plugin/plugin.json, and run
+            `claude plugin validate .` (if the command is unavailable, say so in
+            the PR body instead of failing).
+
+            Git: `git checkout -B ${{ env.BRANCH }}`, one commit with a
+            conventional message (`feat: refresh vendored skills to
+            <upstream owner/repo> <short sha>`), `git push --force -u origin
+            ${{ env.BRANCH }}`, then `gh pr create --base main`. PR body: what
+            upstream changed per skill, which local edits you re-applied, and
+            "Needs review" items. No test plan section. Do not mention Claude or
+            add co-author lines in the commit or PR.

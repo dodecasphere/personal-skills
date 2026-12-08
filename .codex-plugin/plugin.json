@@ -1,0 +1,21 @@
+{
+  "name": "my",
+  "version": "2.4.0",
+  "description": "Michael Dulle's personal skill store: writing and workflow disciplines for Claude Code and Codex.",
+  "author": {
+    "name": "Michael Dulle",
+    "url": "https://github.com/dodecasphere"
+  },
+  "homepage": "https://github.com/dodecasphere/personal-skills",
+  "repository": "https://github.com/dodecasphere/personal-skills",
+  "license": "UNLICENSED",
+  "keywords": [],
+  "interface": {
+    "displayName": "My",
+    "shortDescription": "Michael Dulle's personal skill store: writing and workflow disciplines.",
+    "longDescription": "Michael Dulle's personal skill store: writing and workflow disciplines for Claude Code and Codex.",
+    "developerName": "Michael Dulle",
+    "category": "Productivity",
+    "capabilities": []
+  }
+}

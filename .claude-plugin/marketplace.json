@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "personal-skills",
+  "description": "Michael Dulle's personal skill store: writing and workflow disciplines for Claude Code and Codex.",
+  "owner": {
+    "name": "Michael Dulle",
+    "email": "dodecasphere@users.noreply.github.com"
+  },
+  "plugins": [
+    {
+      "name": "my",
+      "description": "Michael Dulle's personal skill store: writing and workflow disciplines.",
+      "author": {
+        "name": "Michael Dulle"
+      },
+      "category": "productivity",
+      "source": "./"
+    },
+    {
+      "name": "agent-mods",
+      "description": "Shows each running agent's model and effort on its row in the agent list.",
+      "author": {
+        "name": "Michael Dulle"
+      },
+      "category": "productivity",
+      "source": "./mods/agent-mods"
+    }
+  ]
+}

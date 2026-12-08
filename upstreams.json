@@ -1,0 +1,14 @@
+[
+  {
+    "name": "prompt-improver",
+    "url": "https://github.com/ndpvt-web/prompt-improver",
+    "sha": "9ad11d762c50bc9a4031d3b04541cf34a0e37b7a",
+    "paths": ["."]
+  },
+  {
+    "name": "caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "sha": "2fd153c67988e980fb0b2455c90832159a6a5a25",
+    "paths": ["skills/caveman/SKILL.md"]
+  }
+]
