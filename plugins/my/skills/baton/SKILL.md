@@ -46,7 +46,9 @@ herdr agent get "$HERDR_PANE_ID"   # .result.agent.agent is the kind
 ```
 Valid kinds come from `herdr agent` (the `kinds:` line). Never hardcode the
 list. Native args the user asked for ("with --model opus") go after `--` in
-`agent start`. Add none of your own.
+`agent start`. Add none of your own. Codex: a model goes in `-m`; never pass
+`-c`/`--config` (see Gotchas). A reasoning effort the user names comes from
+`~/.codex/config.toml` if it already matches, else a profile, `-p <name>`.
 
 ### 3. Split
 Inspect `herdr pane layout --current`. Wide pane (width more than about twice
@@ -133,6 +135,7 @@ shows. Your address is `$HC_TERMINAL_ID` (a terminal, not a pane id).
 1. Harness: kind named in the request wins, else the caller's own:
    `hc get "$HC_TERMINAL_ID" --json` (`.status.app`: `claude-code` means `claude`,
    `codex` means `codex`). Native args the user asked for go after the binary.
+   Codex: `-m <model>`, no `-c` (same rule as step 2).
 2. Name: same slug rule as step 4 (`--name`, unique among live terminals).
 3. Start with the task in `run` (claude and codex take it as their first
    prompt argument, so nothing is sent to a booting agent):
@@ -283,6 +286,13 @@ still recoverable there.
   with the full path claude started, but its node and jq hooks failed
   `not found`, and `hc` itself was missing in the child (2026-11-11).
   `/usr/bin/env "PATH=$PATH" <full path>` fixed all three.
+- Codex: `-c model_reasoning_effort="medium"` started fine but showed a startup
+  warning, "Running without the shared background server: a command-line
+  configuration override (-c, --enable, or --disable) requires embedded
+  mode", and `codex --help` marks `-c` deprecated (2026-12-14). Codex has no
+  dedicated effort flag. Drop `-c`: the effort in `~/.codex/config.toml`
+  applies; for another one, `-p <name>` layers `~/.codex/<name>.config.toml`
+  (untested).
 
 ## Self-Improvement
 
