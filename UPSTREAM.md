@@ -58,8 +58,8 @@ plugin), so its `upstreams.json` entry is gone.
 
 `plugins/my/skills/caveman` is vendored from
 [github.com/JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
-(`skills/caveman/SKILL.md` only), entry `caveman`. Refreshed 2026-09-25 to
-`2fd153c`. Tracking started earlier the same day at `f06348c` (2026-06-01), the
+(`skills/caveman/SKILL.md` only), entry `caveman`. Refreshed 2026-12-15 to
+`c5fea1e`. Tracking started 2026-09-25 at `f06348c` (2026-06-01), the
 upstream commit closest to our copy, since there was no recorded pull.
 
 The 2026-09-25 refresh took upstream's rewrite as is. It reverses the old
@@ -70,16 +70,32 @@ and a wider Boundaries list (memory files and issue text stay normal prose).
 Upstream also stripped most em dashes, so a few sentences now run together.
 We kept that wording verbatim.
 
-**License.** `plugins/my/skills/caveman/LICENSE` is upstream's MIT `LICENSE` as of the
-pinned SHA. Upstream moved to Apache-2.0 at its 3.0.0, so a refresh past that
-point must replace it with upstream's `LICENSE` and `NOTICE` from the new pin.
+The 2026-12-15 refresh took upstream's second rewrite as is. The skill is now
+a single caveman voice in nine numbered rules, with no intensity levels: the
+lite/full/ultra/wenyan table, examples and switch line are gone. Upstream moved
+`/caveman ultra` and `/caveman wenyan` into separate `ultracave` and `megacave`
+skills, which we do not vendor, so those aliases point at skills this store
+lacks. It also adds `/caveman status`, a "Why" list, a bounded-status rule for
+tool runs (one line per phase, replacing "no text between calls"), a diff-only
+rule for code shown in chat, a "never delete existing comments" rule, a
+"When to break the rules" list that now covers harness status lines and
+questions to the user, and a pre-send check.
+
+**License.** Upstream moved to Apache-2.0 at its 3.0.0. Since the 2026-12-15
+refresh, `plugins/my/skills/caveman/` carries upstream's Apache-2.0 `LICENSE`,
+its `NOTICE`, and its `LICENSE-MIT` (which `NOTICE` cites for the pre-3.0.0 MIT
+contributions) as of the pinned SHA. Copy all three again on each refresh.
 
 We did NOT vendor upstream's other caveman skills. `plugins/my/commands/caveman.md` is
 our own and is not tracked.
 
 **Local edits.**
-- "Default: **full**" became "Default when invoked bare: **full**".
 - Added the "Standing session default (all projects): **ultra**" paragraph that
   points at the Dotfiles `standing-behaviors.sh` hook and names this file as
-  the single authority for caveman rules. Keep it through every refresh.
+  the single authority for caveman rules. Keep it through every refresh. It
+  sits at the end of `## Persistence`. Upstream no longer defines an ultra
+  level in this skill (ultra is the unvendored `ultracave` skill), so this
+  paragraph needs an owner decision.
+- The old "Default: **full**" to "Default when invoked bare: **full**" edit
+  lapsed in 2026-12-15: upstream removed the levels and that line.
 - Added the `## Self-Improvement` footer.
