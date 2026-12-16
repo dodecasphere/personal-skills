@@ -154,9 +154,11 @@ shows. Your address is `$HC_TERMINAL_ID` (a terminal, not a pane id).
    New terminal is `.address`. Brief: same one paragraph cap as step 6.
    The `env PATH` wrapper hands the child your PATH: `hc run` starts the
    program from the core's own environment, without your login shell.
-4. Show it: `herdr-app do terminal.keep --terminal <t> --place right`
-   (`down` if the user asks; `tab` for "new tab"). Places beside the focused
-   pane. Prints `.pane`; keep it for closing. Straight after `hc run` it can
+4. Show it: first `herdr-app do pane.focus --terminal "$HC_TERMINAL_ID"`,
+   then `herdr-app do terminal.keep --terminal <t> --place right`
+   (`down` if the user asks; `tab` for "new tab"). It places beside the
+   focused pane, which may not be yours (see Gotchas). Prints `.pane` and
+   `.tab`; check `.tab` is your tab, and keep `.pane` for closing. Straight after `hc run` it can
    fail with `no running terminal "<t>"`; retry about 1.5 seconds apart.
    No `herdr-app` on PATH (a remote box whose core the window connects to):
    copy your own tab labels onto the child instead, and the window places it
@@ -254,6 +256,14 @@ still recoverable there.
 - Desktop app: `pane.close` hangs up the child, so the parent then gets
   `<hc>... exited (exit 129)</hc>` (SIGHUP). Expected after a close, not a
   failure. The terminal is removed too; `hc ls` no longer lists it.
+- Desktop app: `terminal.keep --place right` goes beside the window's focused
+  pane, not beside the parent. A parent that had just made a space
+  (`space.new` shows it and takes focus) got "A terminal's pane must stay on
+  its own machine" (the focused pane was on a remote machine), then on retry a
+  new tab instead of a split, and reported it as done (2026-12-16). Fix:
+  `pane.focus --terminal "$HC_TERMINAL_ID"` right before `terminal.keep`. A
+  child already in the wrong place moves without dying: `terminal.park`, focus
+  your pane, `terminal.keep` again.
 - Desktop app: `terminal.keep` chained straight onto `hc run` failed with
   `no running terminal "t9"`; one retry 1.5 seconds later gave the pane
   (2026-11-09). `hc get --json` has no `.agent`; the kind is `.status.app`
